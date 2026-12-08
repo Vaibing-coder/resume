@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Knowledge Base</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar"><div><p class="eyebrow">LOCAL WORKSPACE</p><h1>Knowledge Base</h1></div><div id="health" class="status">Checking local service…</div></header>
+  <div class="layout">
+    <aside class="rail">
+      <section class="panel upload-panel"><div class="section-heading"><h2>Add sources</h2><span class="count" id="source-count">0</span></div><p class="muted">Import UTF-8 notes and code files up to 5 MB each.</p><label class="upload-button" for="file-input">Choose files</label><input id="file-input" type="file" multiple><p id="upload-status" class="feedback" aria-live="polite"></p></section>
+      <section class="panel source-panel"><div class="section-heading"><h2>Indexed sources</h2></div><div id="sources" class="sources"></div></section>
+    </aside>
+    <main class="main">
+      <section class="composer panel"><div class="mode-switch" role="tablist"><button class="mode active" data-mode="ask">Ask</button><button class="mode" data-mode="search">Search</button></div><form id="query-form"><label for="query">Ask your local sources</label><div class="query-row"><input id="query" autocomplete="off" placeholder="e.g. How does indexing work?" required><button type="submit">Run query</button></div></form><p class="muted hint">Answers use retrieved excerpts and show their source lines.</p></section>
+      <section id="answer-panel" class="answer panel hidden"></section>
+      <section class="results-section"><div class="section-heading"><h2 id="results-title">Source excerpts</h2><span id="result-count" class="muted"></span></div><div id="results" class="results"><div class="empty">Add a source, then ask a question or search across its contents.</div></div></section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

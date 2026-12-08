@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Оформление заказа OneCof3 — самовывоз или доставка.">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>Оформление заказа — OneCof3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f4f0e8; --cream:#fcfaf5; --ink:#25231f; --muted:#716b62; --line:#d7d0c4; --coffee:#694834; --dark:#30251f; --error:#9f3e31; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Comfortaa", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    button { cursor:pointer; }
+    :focus-visible { outline:3px solid #a15e39; outline-offset:4px; }
+    .wrap { width:min(1160px, calc(100% - 48px)); margin-inline:auto; }
+    .site-header { border-bottom:1px solid var(--line); }
+    .header-inner { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-size:23px; font-weight:700; letter-spacing:-1.7px; }
+    .brand-mark { color:var(--coffee); }
+    .back-link { color:var(--muted); font-size:12px; }
+    main { padding:70px 0 110px; }
+    .page-intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:38px; }
+    .kicker { color:var(--coffee); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:14px 0 0; font-size:clamp(44px, 7vw, 82px); font-weight:600; line-height:.94; letter-spacing:-.08em; }
+    .intro-note { max-width:300px; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .checkout-layout { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(310px, .85fr); gap:70px; align-items:start; }
+    .panel { padding-top:23px; border-top:1px solid var(--line); }
+    .panel + .panel { margin-top:42px; }
+    .panel h2 { margin:0 0 22px; font-size:26px; font-weight:600; letter-spacing:-.06em; }
+    .choice-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; pointer-events:none; }
+    .choice label { display:block; min-height:78px; padding:17px; border:1px solid var(--line); background:transparent; cursor:pointer; }
+    .choice label strong { display:block; margin-bottom:7px; font-size:13px; }
+    .choice label span { color:var(--muted); font-size:11px; line-height:1.4; }
+    .choice input:checked + label { border-color:var(--ink); background:var(--cream); box-shadow:inset 0 -3px 0 var(--coffee); }
+    .fields { display:grid; grid-template-columns:repeat(2, 1fr); gap:0 14px; }
+    .field { display:block; margin:0 0 17px; }
+    .field.full { grid-column:1 / -1; }
+    .field span { display:block; margin-bottom:7px; font-size:11px; }
+    .field input, .field select { width:100%; min-height:47px; padding:0 12px; border:1px solid var(--line); border-radius:0; background:var(--cream); color:var(--ink); }
+    .field input:invalid:not(:placeholder-shown) { border-color:var(--error); }
+    .summary { position:sticky; top:24px; padding:25px; background:var(--cream); border:1px solid var(--line); }
+    .summary h2 { margin:0 0 20px; font-size:28px; font-weight:600; letter-spacing:-.07em; }
+    .summary-items { border-top:1px solid var(--line); }
+    .summary-item { display:grid; grid-template-columns:1fr auto; gap:15px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .summary-item h3 { margin:0 0 6px; font-size:13px; font-weight:600; }
+    .summary-item p { margin:0; color:var(--muted); font-size:11px; }
+    .summary-item strong { font-size:13px; white-space:nowrap; }
+    .item-controls { display:inline-flex; align-items:center; gap:7px; margin-top:10px; }
+    .item-controls button { width:25px; height:25px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--ink); }
+    .item-controls button:last-child { width:auto; padding:0 8px; border:0; border-radius:0; color:var(--muted); font-size:10px; text-decoration:underline; }
+    .summary-empty { padding:24px 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .total { display:flex; justify-content:space-between; gap:18px; padding:20px 0; font-size:14px; }
+    .total strong { font-size:20px; }
+    .button { width:100%; min-height:53px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:white; font-size:13px; }
+    .button:hover { background:var(--coffee); border-color:var(--coffee); }
+    .button:disabled { cursor:not-allowed; opacity:.5; }
+    .form-status { min-height:20px; margin:13px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .form-status.error { color:var(--error); }
+    .security-note { margin:17px 0 0; color:var(--muted); font-size:10px; line-height:1.5; }
+    @media (max-width:760px) { .wrap { width:calc(100% - 32px); } main { padding:48px 0 75px; } .page-intro { display:block; } .intro-note { margin-top:20px; } .checkout-layout { grid-template-columns:1fr; gap:50px; } .summary { position:static; grid-row:1; } }
+    @media (max-width:500px) { .choice-grid, .fields { grid-template-columns:1fr; } .field.full { grid-column:auto; } .summary { padding:20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="OneCof3, на главную">OneCof<span class="brand-mark">3</span>.</a><a class="back-link" href="index.html">← Вернуться в меню</a></div></header>
+  <main class="wrap">
+    <div class="page-intro"><div><div class="kicker">Заказ на сегодня</div><h1>Оформление<br>заказа.</h1></div><p class="intro-note">Выберите способ получения, оставьте контакты — мы подтвердим заказ после подключения кассы.</p></div>
+    <div class="checkout-layout">
+      <form id="checkout-form" novalidate>
+        <section class="panel" aria-labelledby="fulfillment-title"><h2 id="fulfillment-title">Как получить?</h2><div class="choice-grid"><div class="choice"><input id="pickup" name="fulfillment" value="pickup" type="radio" checked><label for="pickup"><strong>Заберу сам</strong><span>Литейный · готово примерно через 15 минут</span></label></div><div class="choice"><input id="delivery" name="fulfillment" value="delivery" type="radio"><label for="delivery"><strong>Доставят к двери</strong><span>Центральный район · от 30 минут</span></label></div></div></section>
+        <section class="panel" aria-labelledby="details-title"><h2 id="details-title">Ваши данные</h2><div class="fields"><label class="field"><span>Имя *</span><input name="name" autocomplete="name" required minlength="2" placeholder="Как к вам обращаться"></label><label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" required minlength="5" placeholder="+7 900 000-00-00"></label><label class="field full"><span>Email *</span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="field full" id="address-field"><span>Адрес доставки *</span><input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label></div></section>
+        <button class="button" type="submit" id="submit-order">Подтвердить заказ <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="summary" aria-labelledby="summary-title"><h2 id="summary-title">Ваш заказ</h2><div class="summary-items" id="summary-items"></div><div class="total"><span>Итого</span><strong id="summary-total">0 ₽</strong></div><p class="security-note">Оплата и окончательное подтверждение появятся после подключения backend-обработчика заказов. Форма не имитирует успешную отправку.</p></aside>
+    </div>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      var key = 'onecof3.cart.v1';
+      var form = document.getElementById('checkout-form');
+      var summaryItems = document.getElementById('summary-items');
+      var totalNode = document.getElementById('summary-total');
+      var statusNode = document.getElementById('form-status');
+      var submitButton = document.getElementById('submit-order');
+      var addressField = document.getElementById('address-field');
+      var cart;
+      try { cart = JSON.parse(localStorage.getItem(key) || '[]'); } catch (error) { cart = []; }
+      if (!Array.isArray(cart)) cart = [];
+      cart = cart.filter(function (item) { return item && typeof item.name === 'string' && Number.isFinite(item.price) && Number.isInteger(item.quantity) && item.quantity > 0; }).map(function (item) { return { name: item.name.slice(0, 120), price: Number(item.price), image: typeof item.image === 'string' ? item.image : '', quantity: Math.min(item.quantity, 50) }; });
+      function rubles(value) { return value.toLocaleString('ru-RU') + ' ₽'; }
+      function renderSummary() {
+        var total = cart.reduce(function (sum, item) { return sum + item.price * item.quantity; }, 0);
+        totalNode.textContent = rubles(total);
+        submitButton.disabled = !cart.length;
+        if (!cart.length) { summaryItems.innerHTML = '<p class="summary-empty">Корзина пуста.<br><a href="index.html#menu"><u>Выбрать что-нибудь из меню</u></a></p>'; return; }
+        summaryItems.innerHTML = cart.map(function (item, index) { return '<div class="summary-item"><div><h3>' + escapeHtml(item.name) + '</h3><p>' + item.quantity + ' × ' + rubles(item.price) + '</p><div class="item-controls"><button type="button" data-quantity="minus" data-index="' + index + '" aria-label="Уменьшить количество">−</button><span aria-label="Количество">' + item.quantity + '</span><button type="button" data-quantity="plus" data-index="' + index + '" aria-label="Увеличить количество">+</button><button type="button" data-quantity="remove" data-index="' + index + '">Удалить</button></div></div><strong>' + rubles(item.price * item.quantity) + '</strong></div>'; }).join('');
+      }
+      summaryItems.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-quantity]');
+        if (!button) return;
+        var item = cart[Number(button.dataset.index)];
+        if (!item) return;
+        if (button.dataset.quantity === 'plus') item.quantity = Math.min(item.quantity + 1, 50);
+        if (button.dataset.quantity === 'minus') item.quantity -= 1;
+        if (button.dataset.quantity === 'remove' || item.quantity < 1) cart.splice(Number(button.dataset.index), 1);
+        try { localStorage.setItem(key, JSON.stringify(cart)); } catch (error) { /* Continue rendering if storage is unavailable. */ }
+        renderSummary();
+      });
+      function escapeHtml(value) { return String(value).replace(/[&<>"']/g, function (character) { return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]; }); }
+      function updateAddress() { var delivery = document.getElementById('delivery').checked; addressField.hidden = !delivery; addressField.querySelector('input').required = delivery; }
+      try { document.getElementById(localStorage.getItem('onecof3.fulfillment.v1') === 'delivery' ? 'delivery' : 'pickup').checked = true; } catch (error) { /* Default to pickup when storage is unavailable. */ }
+      document.querySelectorAll('[name="fulfillment"]').forEach(function (input) { input.addEventListener('change', function () { try { localStorage.setItem('onecof3.fulfillment.v1', input.value); } catch (error) { /* Continue without persistence. */ } updateAddress(); }); });
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        statusNode.className = 'form-status';
+        if (!cart.length) { statusNode.textContent = 'Добавьте товары перед оформлением.'; return; }
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var data = new FormData(form);
+        var order = { fulfillment: data.get('fulfillment'), customer: { name: data.get('name').trim(), phone: data.get('phone').trim(), email: data.get('email').trim().toLowerCase(), address: data.get('address').trim() }, items: cart.map(function (item) { return { name: item.name, price: item.price, quantity: item.quantity }; }) };
+        submitButton.disabled = true;
+        statusNode.textContent = 'Передаём заказ…';
+        try {
+          var response = await fetch('/api/orders', { method:'POST', headers:{ 'Content-Type':'application/json' }, credentials:'same-origin', body:JSON.stringify(order) });
+          var result = await response.json().catch(function () { return {}; });
+          if (!response.ok) throw new Error(result.error || 'Не удалось передать заказ.');
+          localStorage.removeItem(key); cart = []; renderSummary(); statusNode.textContent = result.message || 'Заказ принят.';
+        } catch (error) { statusNode.className = 'form-status error'; statusNode.textContent = error.message || 'Не удалось передать заказ. Backend ещё не подключён.'; submitButton.disabled = false; }
+      });
+      updateAddress(); renderSummary();
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Hello, tiny language model.
+
+This small corpus is a warm-up text for a character-level transformer. The model learns to continue patterns from letters, spaces, punctuation, and line breaks. It is intentionally compact so that training is practical on a CPU.
+
+A language model reads a context one character at a time and predicts what character may come next. With enough examples, it can learn familiar rhythms: Hello, world! Hello, friend! The quiet machine watches the words and writes a little more.
+
+Learning is an experiment. We measure the loss, save a checkpoint, and try a fresh prompt. A small model is not a general assistant, but it is a useful window into embeddings, attention, residual connections, and next-token prediction.
+
+Hello from the tiny model. Keep the temperature gentle, give the model a short prompt, and let it complete the text. Repetition helps a small training set become memorable.
+
+The end of one sentence becomes the beginning of another. A patient experimenter checks the result, changes one setting, and runs the test again.
+
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ΩЖé中
+
+Vocabulary coverage:
+
+Русский алфавит: АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ абвгдеёжзийклмнопрстуфхцчшщъыьэюя.
+
+Python example:
+def greet(name):
+    return f"Привет, {name}!"
+
+A Python program uses clear names, small functions, and tests.

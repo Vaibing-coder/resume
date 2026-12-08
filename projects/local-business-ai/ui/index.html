@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Business AI</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">LB</div><div><strong id="business-name">Local Business</strong><span>Operations desk</span></div></div>
+      <nav aria-label="Primary navigation">
+        <button class="nav-item active" data-tab="overview">Overview <span>01</span></button>
+        <button class="nav-item" data-tab="knowledge">Knowledge Base <span>02</span></button>
+        <button class="nav-item" data-tab="faq">FAQ Assistant <span>03</span></button>
+        <button class="nav-item" data-tab="reviews">Reviews <span>04</span></button>
+        <button class="nav-item" data-tab="reminders">Reminders <span>05</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="dot"></span> Data stays on this computer<br><small id="health-line">Checking local services…</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">Business workbench</p><h1 id="page-title">Overview</h1></div><div class="top-actions"><span class="status-pill" id="ollama-status">Local AI ready</span><button class="icon-button" id="refresh">↻</button></div></header>
+      <div id="toast" class="toast" role="status"></div>
+      <section id="overview" class="tab-panel active"><div class="welcome"><div><p class="eyebrow">Today at a glance</p><h2>Keep every customer touchpoint moving.</h2><p>Answers, reviews, and appointments in one calm workspace.</p></div><div class="date-chip" id="today"></div></div><div id="kpis" class="kpi-grid"></div><div class="two-col"><article class="card"><div class="card-head"><div><p class="eyebrow">Upcoming</p><h3>Next appointments</h3></div><button class="text-button" data-tab-link="reminders">View all →</button></div><div id="overview-appointments" class="list"></div></article><article class="card"><div class="card-head"><div><p class="eyebrow">Signal</p><h3>Review tone</h3></div></div><div id="tone-list" class="bar-list"></div></article></div></section>
+      <section id="knowledge" class="tab-panel"><div class="section-intro"><div><p class="eyebrow">Your source of truth</p><h2>Knowledge Base</h2><p>Add policies, menus, services, and other facts your assistant can cite.</p></div><div class="actions"><button class="button secondary" data-export="knowledge">Export CSV</button><label class="button secondary file-button">Import CSV<input type="file" data-import="knowledge" accept=".csv"></label></div></div><div class="card form-card"><form id="knowledge-form"><input name="title" placeholder="Source title" required><textarea name="content" placeholder="Write the business information customers should know…" required></textarea><button class="button">Add source</button></form></div><div class="card"><div class="card-head"><h3>Sources</h3><span class="muted" id="knowledge-count"></span></div><div id="knowledge-list" class="table-wrap"></div></div></section>
+      <section id="faq" class="tab-panel"><div class="section-intro"><div><p class="eyebrow">Grounded answers</p><h2>FAQ Assistant</h2><p>Ask a customer question and see the evidence behind the answer.</p></div><div class="actions"><button class="button secondary" data-export="faqs">Export CSV</button><label class="button secondary file-button">Import CSV<input type="file" data-import="faqs" accept=".csv"></label></div></div><div class="card ask-card"><form id="ask-form"><textarea name="question" placeholder="What would a customer ask?" required></textarea><button class="button">Find an answer</button></form><div id="answer-result" class="answer-result hidden"></div></div><div class="card form-card"><form id="faq-form"><input name="question" placeholder="Question" required><input name="answer" placeholder="Answer" required><input name="category" placeholder="Category"><button class="button">Add FAQ</button></form></div><div class="card"><div class="card-head"><h3>Saved FAQs</h3></div><div id="faq-list" class="table-wrap"></div></div></section>
+      <section id="reviews" class="tab-panel"><div class="section-intro"><div><p class="eyebrow">Thoughtful follow-up</p><h2>Reviews</h2><p>Classify tone and create a reply that stays close to the customer’s words.</p></div><div class="actions"><button class="button secondary" data-export="reviews">Export CSV</button><label class="button secondary file-button">Import CSV<input type="file" data-import="reviews" accept=".csv"></label></div></div><div class="card form-card"><form id="review-form"><input name="author" placeholder="Customer name"><select name="rating"><option value="5">5 — excellent</option><option value="4">4 — good</option><option value="3">3 — mixed</option><option value="2">2 — poor</option><option value="1">1 — very poor</option></select><textarea name="body" placeholder="Review text" required></textarea><button class="button">Save review</button></form></div><div id="review-list" class="review-grid"></div></section>
+      <section id="reminders" class="tab-panel"><div class="section-intro"><div><p class="eyebrow">Upcoming care</p><h2>Reminders</h2><p>Prepare personalized messages and track what is ready to send.</p></div><div class="actions"><button class="button secondary" data-export="appointments">Export CSV</button><label class="button secondary file-button">Import CSV<input type="file" data-import="appointments" accept=".csv"></label></div></div><div class="card form-card"><form id="appointment-form"><input name="customer_name" placeholder="Customer name" required><input name="service" placeholder="Service" required><input name="starts_at" type="datetime-local" required><input name="duration" type="number" value="30" min="1"><input name="price" type="number" value="0" min="0" step="0.01"><button class="button">Add appointment</button></form></div><div class="card"><div class="card-head"><h3>Upcoming appointments</h3><span class="muted">Messages are prepared locally</span></div><div id="appointment-list" class="appointment-list"></div></div></section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
